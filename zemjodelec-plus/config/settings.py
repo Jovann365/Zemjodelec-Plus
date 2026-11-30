@@ -126,3 +126,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+#Sinong API
+SINONG_API_URL = 'http://localhost:8001'
+SINONG_TIMEOUT = 180
