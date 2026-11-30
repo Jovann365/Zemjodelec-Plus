@@ -112,9 +112,9 @@ def build_message(question, geographical_dataa, soil_data, weather_data,
     if history:
         messages += history
         if think:
-            messages.append({"role": "user", "content": question +  "Give your final answer only in English." })
+            messages.append({"role": "user", "content": question +  "Give your reasoning and answer only in English." })
         else:
-            messages.append({"role": "user", "content": question + "Give your final answer only in English." + " /no_think"})
+            messages.append({"role": "user", "content": question + "Give your reasoning and answer only in English." + " /no_think"})
         return messages
 
     parts = [
@@ -127,8 +127,8 @@ def build_message(question, geographical_dataa, soil_data, weather_data,
 
     user_prompt = "\n\n".join(parts)
     if think:
-        messages.append({"role": "user", "content": user_prompt +  "Give your final answer only in English." })
+        messages.append({"role": "user", "content": user_prompt +  "Give your reasoning and answer only in English." })
     else:
-        messages.append({"role": "user", "content": user_prompt + " /no_think" +  "Give your final answer only in English." })
+        messages.append({"role": "user", "content": user_prompt + " /no_think" +  "Give your reasoning and answer only in English." })
 
     return messages
