@@ -24,3 +24,21 @@ class Farm(models.Model):
 
     def __str__(self):
         return self.name
+
+class SoilOverride(models.Model):
+    farm = models.OneToOneField(Farm, on_delete=models.CASCADE, related_name='soil_overrides')
+    ph = models.FloatField(validators=[MinValueValidator(3), MaxValueValidator(10)], blank=True)
+    soil_type = models.CharField(max_length=100, blank=True)
+
+    class DrainageType(models.TextChoices):
+        POOR = 'poor', 'Poor'
+        MODERATE = 'moderate', 'Moderate'
+        GOOD = 'good', 'Good'
+
+    drainage = models.CharField(max_length=100, choices=DrainageType.choices, blank=True)
+
+    tested_at = models.DateField(blank=True, null=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'Soil override for: {self.farm}'
